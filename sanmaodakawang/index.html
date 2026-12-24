@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三茅打卡网_HR每日打卡学习_三茅人力资源打卡社群</title>
+<meta name="description" content="三茅打卡网是面向HR与企业管理者的每日打卡学习平台，提供人力资源实务打卡任务、实操案例、工具模板与同行交流，帮助HR坚持学习、落地管理技能。">
+<meta name="keywords" content="三茅打卡网,HR打卡学习,人力资源打卡,HR每日学习,三茅HR社群">
+<meta name="author" content="三茅打卡网">
+<meta name="theme-color" content="#1d4e89">
+<link rel="canonical" href="https://www.sanmaodaka.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="三茅打卡网_HR每日打卡学习_三茅人力资源打卡社群">
+<meta property="og:description" content="三茅打卡网提供HR每日打卡任务、实操案例与工具模板，支持碎片化学习与同行交流。">
+<meta property="og:locale" content="zh_CN">
+<style>
+:root{
+  --brand:#1d4e89;
+  --brand-dark:#143a68;
+  --brand-light:#e8f0fa;
+  --accent:#e07a2f;
+  --accent-soft:#fdf1e6;
+  --ink:#1c2530;
+  --ink-soft:#49576a;
+  --line:#dfe5ee;
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(20,58,104,.08);
+  --shadow-hover:0 14px 36px rgba(20,58,104,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13.6px,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.18rem;letter-spacing:.5px;color:var(--brand)}
+.logo .dot{width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,var(--brand),#2f7bc4);display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:700;flex:0 0 auto}
+.logo:hover{text-decoration:none;color:var(--brand-dark)}
+.nav-links{display:flex;gap:.35rem;margin-left:auto;flex-wrap:wrap}
+.nav-links a{
+  padding:.42rem .78rem;border-radius:999px;color:var(--ink-soft);font-size:.94rem;font-weight:600;
+  transition:background .25s,color .25s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-light);color:var(--brand);text-decoration:none}
+.nav-links a[aria-current="true"]{background:var(--brand);color:#fff}
+.burger{
+  display:none;margin-left:auto;background:var(--brand-light);border:1px solid var(--line);
+  color:var(--brand);border-radius:10px;width:44px;height:40px;align-items:center;justify-content:center;
+  font-size:1.25rem;cursor:pointer;
+}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(900px 400px at 85% -10%,rgba(224,122,47,.16),transparent 60%),
+    linear-gradient(160deg,#eef4fb 0%,#f7fafd 55%,#f2f7fd 100%);
+  padding:clamp(2.2rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,3vw,2.6rem);align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:.45rem;background:var(--accent-soft);color:#a4531a;
+  padding:.32rem .85rem;border-radius:999px;font-size:.85rem;font-weight:700;border:1px solid #f6dcbf;
+}
+h1{
+  font-size:clamp(1.75rem,3.6vw,2.75rem);line-height:1.3;margin:.9rem 0 .7rem;
+  letter-spacing:-.5px;color:var(--brand-dark);
+}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--ink-soft);font-size:1.03rem;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.5rem;border-radius:999px;font-weight:700;font-size:.97rem;cursor:pointer;
+  border:1px solid transparent;transition:transform .2s,box-shadow .25s,background .25s,color .25s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(29,78,137,.28)}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--brand-dark);color:#fff;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:#c8d7ea}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:var(--brand-light);text-decoration:none;transform:translateY(-2px)}
+.hero-card{
+  background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:1.2rem;border:1px solid var(--line);
+}
+.hero-card h2{font-size:1.02rem;margin:0 0 .8rem;color:var(--brand-dark)}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.check-list li{display:flex;gap:.6rem;align-items:flex-start;font-size:.94rem;color:var(--ink-soft)}
+.check-list .tick{
+  flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--brand-light);color:var(--brand);
+  display:grid;place-items:center;font-size:.75rem;font-weight:800;margin-top:.18rem;
+}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.2rem;padding-top:1rem;border-top:1px dashed var(--line)}
+.hero-stats div{text-align:center}
+.hero-stats strong{display:block;font-size:1.2rem;color:var(--brand)}
+.hero-stats span{font-size:.78rem;color:var(--ink-soft)}
+
+/* section */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.sec-head{max-width:44em;margin-bottom:1.8rem}
+h2{font-size:clamp(1.35rem,2.3vw,1.9rem);line-height:1.35;color:var(--brand-dark);margin:0 0 .5rem}
+.sec-head p{color:var(--ink-soft);margin:0}
+.kicker{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:2px;color:var(--accent);margin-bottom:.35rem}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* grid cards */
+.grid{display:grid;gap:1.1rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;
+  box-shadow:var(--shadow);transition:transform .25s,box-shadow .3s,border-color .25s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c4d6ec}
+.card h3{font-size:1.06rem;margin:.1rem 0 .5rem;color:var(--brand-dark)}
+.card p{color:var(--ink-soft);font-size:.94rem;margin:0}
+.card .ico{
+  width:44px;height:44px;border-radius:12px;background:var(--brand-light);color:var(--brand);
+  display:grid;place-items:center;font-size:1.15rem;margin-bottom:.8rem;
+}
+.tag{
+  display:inline-block;font-size:.76rem;font-weight:700;padding:.18rem .6rem;border-radius:999px;
+  background:var(--brand-light);color:var(--brand);margin-right:.35rem;
+}
+.tag.orange{background:var(--accent-soft);color:#a4531a}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.2rem}
+.chip{
+  border:1px solid #cfdcec;background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.4rem 1rem;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .22s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;margin-left:auto}
+.search-box input{
+  border:1px solid #cfdcec;border-radius:999px;padding:.45rem 1rem;font-size:.9rem;min-width:11rem;
+  background:#fff;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(29,78,137,.14)}
+.empty{display:none;padding:1.4rem;text-align:center;color:var(--ink-soft);background:#fff;border-radius:var(--radius);border:1px dashed #c9d7e8}
+
+/* task card */
+.task-card{display:flex;flex-direction:column;gap:.7rem}
+.task-meta{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--ink-soft);flex-wrap:wrap}
+.task-card .like-row{display:flex;gap:.6rem;align-items:center;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line)}
+.like-btn,.save-btn{
+  display:inline-flex;align-items:center;gap:.35rem;background:#fff;border:1px solid #cfdcec;
+  color:var(--ink-soft);border-radius:999px;padding:.3rem .8rem;font-size:.83rem;cursor:pointer;
+  transition:all .2s;font-weight:600;
+}
+.like-btn:hover,.save-btn:hover{border-color:var(--brand);color:var(--brand)}
+.like-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:#eeb98b;color:#a4531a}
+.save-btn[aria-pressed="true"]{background:var(--brand-light);border-color:#a9c5e6;color:var(--brand)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;position:relative;
+  box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:s;content:counter(s);position:absolute;top:-14px;left:1.2rem;
+  width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;
+  font-weight:800;font-size:.95rem;box-shadow:0 6px 14px rgba(29,78,137,.3);
+}
+.step h3{margin:.9rem 0 .45rem;font-size:1.02rem;color:var(--brand-dark)}
+.step p{color:var(--ink-soft);font-size:.92rem;margin:0}
+
+/* article / story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:stretch}
+.story-img{
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-height:260px;
+  background:#dbe7f5;
+}
+.story-img img{width:100%;height:100%;object-fit:cover}
+.quote{
+  background:linear-gradient(150deg,var(--brand),#2a68a8);color:#fff;border-radius:var(--radius);
+  padding:1.6rem;box-shadow:var(--shadow);
+}
+.quote blockquote{margin:0;font-size:1.05rem;line-height:1.85}
+.quote figcaption{margin-top:1rem;font-size:.88rem;opacity:.88}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;padding:1rem 1.1rem;font-size:1rem;font-weight:700;
+  color:var(--brand-dark);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:var(--brand-light)}
+.faq-q .plus{color:var(--accent);font-size:1.25rem;line-height:1;transition:transform .25s}
+.faq-q[aria-expanded="true"] .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.1rem;color:var(--ink-soft);font-size:.95rem}
+.faq-a.open{max-height:520px;padding-bottom:1rem}
+
+/* table */
+.table-wrap{overflow-x:auto;background:#fff;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--brand-light);color:var(--brand-dark);font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#f8fbff}
+td strong{color:var(--brand)}
+
+/* join */
+.join-wrap{
+  background:linear-gradient(150deg,#143a68,#1d4e89 55%,#2a68a8);
+  color:#fff;border-radius:20px;padding:clamp(1.6rem,4vw,3rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.8rem;align-items:center;
+  box-shadow:0 20px 50px rgba(20,58,104,.28);
+}
+.join-wrap h2{color:#fff;margin-bottom:.6rem}
+.join-wrap p{color:#d8e6f7;margin:0 0 1rem}
+.join-form{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);border-radius:14px;padding:1.2rem}
+.join-form label{font-size:.85rem;color:#cfe0f4;display:block;margin-bottom:.35rem;font-weight:600}
+.join-form input{
+  width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.94);
+  padding:.6rem .8rem;font-size:.92rem;color:var(--ink);margin-bottom:.8rem;
+}
+.join-form button{width:100%;background:var(--accent);color:#fff;border:0}
+.join-form button:hover{background:#c96a22}
+.form-msg{font-size:.85rem;color:#ffe6cc;margin-top:.5rem;min-height:1.2em}
+
+/* footer */
+footer.site{background:#101c2c;color:#b6c4d6;padding:2.6rem 0 1.4rem;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;padding-bottom:1.6rem;border-bottom:1px solid rgba(255,255,255,.12)}
+footer.site h3{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.9rem}
+footer.site a{color:#b6c4d6}
+footer.site a:hover,footer.site a:focus-visible{color:#fff}
+.foot-bottom{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;padding-top:1.2rem;font-size:.83rem;color:#8ea1b8}
+
+/* tools */
+.to-top{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;
+  background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:0 10px 24px rgba(29,78,137,.35);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:all .3s;z-index:80;box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(16,28,44,.55);display:none;place-items:center;z-index:90;padding:1rem;
+}
+.modal.open{display:grid}
+.modal-box{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.4rem;box-shadow:0 24px 60px rgba(0,0,0,.3);
+  max-height:86vh;overflow:auto;
+}
+.modal-box h3{margin:0 0 .6rem;color:var(--brand-dark)}
+.modal-box p{color:var(--ink-soft);font-size:.94rem}
+.modal-close{
+  float:right;background:var(--brand-light);border:0;color:var(--brand);width:32px;height:32px;border-radius:50%;
+  cursor:pointer;font-size:1rem;line-height:1;
+}
+.modal-close:hover{background:#d6e4f5}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);gap:1.4rem}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+  .join-wrap{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .burger{display:flex}
+  .nav-links{
+    display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;
+    border-bottom:1px solid var(--line);padding:.6rem 5vw 1rem;box-shadow:0 14px 30px rgba(20,58,104,.12);
+    margin-left:0;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.6rem .8rem;border-radius:10px}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .story{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{flex:1;min-width:0}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .steps{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr;gap:.4rem}
+  .hero-stats div{display:flex;justify-content:space-between;align-items:baseline;text-align:left;padding:.2rem 0}
+  .hero-stats strong{font-size:1.05rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="三茅打卡网 首页">
+      <span class="dot" aria-hidden="true">三茅</span>
+      三茅打卡网
+    </a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#mission" aria-current="true">平台定位</a>
+      <a href="#tasks">今日打卡</a>
+      <a href="#skills">能力地图</a>
+      <a href="#stories">同行故事</a>
+      <a href="#calendar">打卡日历</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">加入社群</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">2026 年 12 月 · 第 336 期打卡季正在进行</span>
+        <h1>三茅打卡网：让每一位 HR 的<em>每日打卡</em>变成可复用的管理能力</h1>
+        <p class="lead">三茅打卡网专注人力资源实务的碎片化学习。每天一项具体任务、一份可落地清单、一段同行点评，坚持三十天，就能把招聘、薪酬、绩效、员工关系四类高频工作做出章法。这里没有冗长的理论讲座，只有能被明天上午直接使用的动作。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tasks">查看今日打卡任务</a>
+          <a class="btn btn-ghost" href="#join">免费加入打卡社群</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="平台概览">
+        <h2>打卡为什么从「做完」变成「做完且留下痕迹」</h2>
+        <ul class="check-list">
+          <li><span class="tick" aria-hidden="true">✓</span><span>每项任务都附带一份可打印的执行清单，签核即完成。</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span>HR 同岗互评机制，让打卡笔记互相成为校验参照。</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span>连续打卡自动生成能力曲线，月末直接导出为个人复盘报告。</span></li>
+        </ul>
+        <div class="hero-stats">
+          <div><strong>4.2 万+</strong><span>累计打卡人次</span></div>
+          <div><strong>1,860</strong><span>在办打卡任务</span></div>
+          <div><strong>96%</strong><span>七日留存</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="mission">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">平台定位</span>
+        <h2>三茅打卡网在做什么，以及它解决 HR 的哪几个真实困局</h2>
+        <p>人力资源工作最怕「知道但不会」。制度写得出、话术背得下，落在具体员工身上却常常卡壳。三茅打卡网把复杂的 HR 知识拆成一天一个动作的打卡任务，让学习从收藏夹走进工作流。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">◎</div>
+          <h3>把知识拆成动作</h3>
+          <p>一个招聘周期最常出错的地方不是渠道，而是需求确认。打卡任务会要求你今天就找三位用人部门负责人，各问清三个问题，并留下一份岗位需求确认单。学完即用。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◈</div>
+          <h3>让同行来做校对</h3>
+          <p>一位三线城市制造企业的 HR 主管和一位一线城市互联网公司的 HRBP，会在同一条打卡任务下互评。不同规模企业的做法差异，是理论学习最难补上的经验密度。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◆</div>
+          <h3>用连续记录代替焦虑</h3>
+          <p>打卡日历呈现的不只是天数，还有每周的完成偏好。你会发现自己的短板集中在员工沟通，而不是制度设计，于是把下个月的打卡重心调过去。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="tasks">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">今日打卡</span>
+        <h2>三茅打卡网今日开放任务：从四个高频板块里选一项开始</h2>
+        <p>点击标签可按板块筛选，也可以直接输入关键词搜索任务标题或说明。每一项任务都标注了预计耗时与适用岗位，方便你在碎片时间里挑一件能立刻动手的事。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="chip" data-tag="all" aria-pressed="true">全部任务</button>
+        <button class="chip" data-tag="招聘" aria-pressed="false">招聘</button>
+        <button class="chip" data-tag="薪酬" aria-pressed="false">薪酬</button>
+        <button class="chip" data-tag="绩效" aria-pressed="false">绩效</button>
+        <button class="chip" data-tag="员工关系" aria-pressed="false">员工关系</button>
+        <div class="search-box">
+          <label class="skip" for="taskSearch">搜索打卡任务</label>
+          <input id="taskSearch" type="search" placeholder="例如：面试、离职、调薪" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="taskGrid">
+        <article class="card task-card" data-tag="招聘" data-keywords="面试 结构化 追问 招聘需求">
+          <div class="task-meta">
+            <span class="tag">招聘</span><span>约 25 分钟</span><span>适用：招聘专员</span>
+          </div>
+          <h3>用三问法重写一份结构化面试追问</h3>
+          <p>挑一个正在招的岗位，把原来的开放式问题改写成「情境—行为—结果」三层追问，并标注每条追问想验证的能力项。完成后请同行校对一次，看追问是否真的能区分候选人。</p>
+          <div class="like-row">
+            <button class="like-btn" data-count="128" aria-pressed="false">♡ 有用 <span>128</span></button>
+            <button class="save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card task-card" data-tag="薪酬" data-keywords="调薪 薪酬结构 宽带 职级">
+          <div class="task-meta">
+            <span class="tag orange">薪酬</span><span>约 40 分钟</span><span>适用：薪酬绩效专员</span>
+          </div>
+          <h3>核查公司现行薪酬结构的四个断点</h3>
+          <p>按职级把现有岗位的薪酬中位数排成一张表，找出相邻职级带宽重叠超过 40% 的位置、以及入职即触顶的岗位。列成三条结论，作为下次调薪会议的输入材料。</p>
+          <div class="like-row">
+            <button class="like-btn" data-count="96" aria-pressed="false">♡ 有用 <span>96</span></button>
+            <button class="save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card task-card" data-tag="绩效" data-keywords="绩效面谈 目标 反馈 打分">
+          <div class="task-meta">
+            <span class="tag">绩效</span><span>约 30 分钟</span><span>适用：HRBP</span>
+          </div>
+          <h3>给一次绩效面谈准备事实清单</h3>
+          <p>为即将沟通的员工列出五条可被验证的事实，每条包含具体时间、事件和影响，避免使用「态度不好」这类判断词。面谈时把清单放在手边，用来替代临场印象。</p>
+          <div class="like-row">
+            <button class="like-btn" data-count="154" aria-pressed="false">♡ 有用 <span>154</span></button>
+            <button class="save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card task-card" data-tag="员工关系" data-keywords="离职 面谈 交接 风险">
+          <div class="task-meta">
+            <span class="tag orange">员工关系</span><span>约 20 分钟</span><span>适用：HR 主管</span>
+          </div>
+          <h3>设计一份离职面谈的问题顺序</h3>
+          <p>把离职面谈拆成温度、事实、风险、感谢四段，每段不超过三个问题。特别注意把交接风险放在事实段之后提出，避免在情绪尚未回落时谈流程。</p>
+          <div class="like-row">
+            <button class="like-btn" data-count="87" aria-pressed="false">♡ 有用 <span>87</span></button>
+            <button class="save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card task-card" data-tag="招聘" data-keywords="入职 新人 落地 试用期">
+          <div class="task-meta">
+            <span class="tag">招聘</span><span>约 15 分钟</span><span>适用：所有岗位</span>
+          </div>
+          <h3>写一份新人入职首周清单</h3>
+          <p>按小时粒度列出新人第一天到第五天的关键信息接触点，包括团队介绍、工具权限、上级沟通节奏。清单交给带教师傅，用来确认新人是否真的被接住了。</p>
+          <div class="like-row">
+            <button class="like-btn" data-count="112" aria-pressed="false">♡ 有用 <span>112</span></button>
+            <button class="save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card task-card" data-tag="绩效" data-keywords="目标 拆解 OKR 指标 季度">
+          <div class="task-meta">
+            <span class="tag">绩效</span><span>约 35 分钟</span><span>适用：部门 HRBP</span>
+          </div>
+          <h3>把季度目标翻译成三个可观测指标</h3>
+          <p>选一个部门季度目标，向下拆出三个每周能观测的指标，并写明每个指标的取证方式。指标不追求完整，追求的是月底能回头确认它是否真的发生过。</p>
+          <div class="like-row">
+            <button class="like-btn" data-count="73" aria-pressed="false">♡ 有用 <span>73</span></button>
+            <button class="save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyHint">没有找到匹配的打卡任务，换个关键词试试，例如「面试」或「调薪」。</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">能力地图</span>
+        <h2>三茅打卡网的打卡任务如何覆盖 HR 的六项核心能力</h2>
+        <p>打卡不是随机抽题。每一项任务都会落到具体能力项上，连续完成一段时间后，你能看到自己的能力分布，而不是模糊的一句「我最近在学 HR」。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">Ⅰ</div>
+          <h3>需求识别与招聘推进</h3>
+          <p>从岗位画像到面试评估，强调把模糊的用人期待变成可核对的条目。任务多以清单、追问、评分表的形式出现，做完即形成一份可复用材料。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">Ⅱ</div>
+          <h3>薪酬结构与成本测算</h3>
+          <p>围绕带宽、职级、调薪窗口与预算约束展开。打卡任务通常要求你打开真实表格完成一次测算，而不是只看案例结论。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">Ⅲ</div>
+          <h3>目标设定与绩效反馈</h3>
+          <p>训练把目标写成可观测结果，把反馈写成事实清单。高难度任务会模拟有分歧的面谈场景，要求你先写对话脚本再执行。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">Ⅳ</div>
+          <h3>员工关系与沟通合规</h3>
+          <p>覆盖入转调离全流程中的沟通节点，特别关注书面留痕与风险前置。任务要求写清时间顺序与责任归属，避免事后争议。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">Ⅴ</div>
+          <h3>组织诊断与数据分析</h3>
+          <p>从离职率、招聘周期、绩效分布三张基础表出发，训练提出可验证假设的习惯。任务会要求你先说假设，再决定看哪一列数据。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">Ⅵ</div>
+          <h3>制度落地与内部沟通</h3>
+          <p>把制度条文翻译成员工听得懂的说明，训练在合规与体验之间找平衡。打卡内容常以一份内部通知或宣导口径的撰写收尾。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="calendar">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">打卡日历</span>
+        <h2>十二月打卡节奏：一周一个主题，每周三次复盘</h2>
+        <p>三茅打卡网把一个月拆成四周主题，每周一二三推进任务，周四上午做同行互评，周五写一页复盘。十二月的节奏安排如下，你可以按此安排自己的学习时间。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="skip">2026 年 12 月三茅打卡网四周主题安排</caption>
+          <thead>
+            <tr><th>周次</th><th>主题</th><th>代表任务</th><th>交付物</th><th>复盘时间</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>第一周</strong></td>
+              <td>招聘需求与面试评估</td>
+              <td>岗位需求确认单、结构化面试追问</td>
+              <td>一份可复用的面试评分表</td>
+              <td>12 月 4 日</td>
+            </tr>
+            <tr>
+              <td><strong>第二周</strong></td>
+              <td>入职落地与试用期管理</td>
+              <td>首周清单、试用期中期反馈脚本</td>
+              <td>新人落地检查表</td>
+              <td>12 月 11 日</td>
+            </tr>
+            <tr>
+              <td><strong>第三周</strong></td>
+              <td>薪酬结构与调薪窗口</td>
+              <td>带宽重叠核查、调薪测算表</td>
+              <td>一份预算内的调薪建议</td>
+              <td>12 月 18 日</td>
+            </tr>
+            <tr>
+              <td><strong>第四周</strong></td>
+              <td>绩效沟通与离职面谈</td>
+              <td>事实清单、离职面谈四段问题</td>
+              <td>一份面谈对话脚本</td>
+              <td>12 月 25 日</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="steps" style="margin-top:1.8rem">
+        <div class="step">
+          <h3>选一项就动手</h3>
+          <p>不贪多。一次只挑一项任务，把注意力放在「今天能不能做完」上，完成感本身就构成下一次启动的燃料。</p>
+        </div>
+        <div class="step">
+          <h3>留下真实材料</h3>
+          <p>打卡时上传的是工作里真实产出的文件或截图，不是摘要。真实材料才会在互评时得到有价值的修改意见。</p>
+        </div>
+        <div class="step">
+          <h3>接受一次同行校对</h3>
+          <p>至少请一位同行对你的材料提出一条具体修改建议。被不同规模企业的同行挑出问题，是最快的进步方式。</p>
+        </div>
+        <div class="step">
+          <h3>把清单留在手边</h3>
+          <p>把打完卡的材料放进自己的工作目录，下次同类事情发生时直接调用。打卡的价值最终体现在流程复用次数上。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">同行故事</span>
+        <h2>三位在三茅打卡网坚持 ninety 天以上的 HR，经历了什么变化</h2>
+        <p>以下是我们在社群访谈中记录的三段经历。它们共同说明一件事：打卡记录会留下行为路径，而行为路径最终会改变工作方式。</p>
+      </div>
+      <div class="story">
+        <figure class="story-img">
+          <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=70" alt="两位人力资源从业者在会议桌前讨论绩效面谈脚本与打卡笔记" width="900" height="600" loading="lazy">
+        </figure>
+        <figure class="quote">
+          <blockquote>「我原来做面试全靠临场发挥。在三茅打卡网连续做了二十多天追问训练之后，我把每个岗位的评估维度写成了一页纸，面试完当天上午就能出结论。」</blockquote>
+          <figcaption>林女士 · 制造企业招聘主管 · 连续打卡 112 天</figcaption>
+        </figure>
+      </div>
+      <div class="grid grid-2" style="margin-top:1.2rem">
+        <article class="card">
+          <h3>一位创业公司 HRBP 的复盘方式</h3>
+          <p>周先生把每週的打卡材料按日期归档，月底打印成一份二十页的复盘手册。第二轮用回这些手册时，他发现绩效沟通的分歧明显减少，因为双方参照的是同一份事实清单，而不是各自的印象。他说，三茅打卡网让他第一次拥有了属于自己的工资外资产，那就是积累起来的流程材料。</p>
+        </article>
+        <article class="card">
+          <h3>一位从专员升到主管的 HR，关注点如何转移</h3>
+          <p>陈女士最初打卡集中在招聘执行，后来任务偏好逐渐转向薪酬测算与组织诊断。她提到，连续打卡带来的变化并不是知识量，而是开始习惯在动手前先假设、再验证。这个偏好变化直接体现在她后来主持的年度调薪讨论里。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">常见问题</span>
+        <h2>关于三茅打卡网的六个高频疑问</h2>
+        <p>以下问题来自社群新成员的询问。点击标题展开答案，答案会给出具体可执行的处理方式，而不是笼统说明。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">打卡是否必须每天完成，中断了怎么办？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">不强制每日完成。三茅打卡网以「周」为节奏，一周完成三次任务即视为当周有效打卡。如果中断超过七天，系统会保留此前完成的材料，你可以在下一次登录时从原主题继续，不需要重新开始。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">打卡材料会公开吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">默认仅提交任务的本人与互评同岗成员可见。打卡者可以自行选择是否把材料设为可复用模板，供社群成员参考。涉及企业薪酬与员工信息的材料，上传前建议隐去姓名与可识别信息。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">刚入行的 HR 适合从哪个能力项开始？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">建议先从「需求识别与招聘推进」以及「制度落地与内部沟通」开始，这两项对应的任务耗时短、产出清晰。等连续完成十次打卡之后，再进入薪酬测算与绩效反馈，因为这两项通常需要向部门索取数据，更适合有一定沟通基础时开展。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">互评环节需要花费多少时间？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">一次互评建议控制在十五分钟以内，规则是只提一条具体修改建议，说明改哪里、为什么改。避免泛泛评价。社群会按周统计互评参与度，参与者可以获得更靠前的任务推荐位置。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">打卡完成后能得到什么沉淀？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">连续打卡会自动生成签到日历、能力分布图与月度复盘报告。报告里会列出当月的完成偏好、耗时分布与互评关键词，可以直接导出为表格，用于个人年度总结或绩效述职中的能力提升说明。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">企业能否组织团队集体打卡？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">可以。团队打卡会生成统一的周报视图，方便 HR 负责人查看成员在各能力项上的推进情况。建议先由两位核心成员试打卡两周，确认任务节奏与团队工作匹配后再全员开放。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="join-wrap">
+        <div>
+          <span class="kicker" style="color:#ffd2a6">加入社群</span>
+          <h2>把下一项打卡任务排进你的工作日历</h2>
+          <p>填写邮箱即可领取本周任务清单与第一份面试评分表模板。三茅打卡网会按你的岗位发送每周一次的任务提醒，不加群、不刷屏，只在周一上午出现一次。</p>
+          <p>如果你愿意，可以在注册后选择「只看带教任务」，我们会为新人优先推荐耗时在二十分钟以内的任务，让第一次打卡尽量顺利。</p>
+        </div>
+        <form class="join-form" id="joinForm" novalidate>
+          <label for="joinEmail">工作邮箱</label>
+          <input id="joinEmail" type="email" name="email" placeholder="name@company.com" required>
+          <button class="btn" type="submit">领取本周打卡清单</button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>三茅打卡网</h3>
+        <p style="font-size:.9rem;line-height:1.8">面向人力资源从业者的每日打卡学习平台。以具体任务推动实务习惯形成，以同行互评补齐经验密度，让每一次三茅打卡都留下可调用的材料。</p>
+      </div>
+      <div>
+        <h3>平台栏目</h3>
+        <ul>
+          <li><a href="#mission">平台定位</a></li>
+          <li><a href="#tasks">今日打卡任务</a></li>
+          <li><a href="#skills">能力地图</a></li>
+          <li><a href="#calendar">打卡日历</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>学习支持</h3>
+        <ul>
+          <li><a href="#stories">同行故事</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">加入社群</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容方向</h3>
+        <ul>
+          <li><a href="#tasks">结构化面试追问打卡</a></li>
+          <li><a href="#tasks">调薪窗口核查打卡</a></li>
+          <li><a href="#tasks">绩效面谈事实清单</a></li>
+          <li><a href="#tasks">新人落地首周清单</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 三茅打卡网 · 人力资源每日打卡学习平台</span>
+      <span>内容持续更新 · 最后整理于 2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">任务打卡说明</h3>
+    <p id="modalBody"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var sections = ['mission','tasks','skills','calendar','faq','join'];
+  var linkMap = {};
+  navLinks.querySelectorAll('a').forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    linkMap[id] = a;
+  });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.querySelectorAll('a').forEach(function(a){a.removeAttribute('aria-current');});
+          if(linkMap[en.target.id]) linkMap[en.target.id].setAttribute('aria-current','true');
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) io.observe(el);
+    });
+  }
+
+  /* 标签筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#taskGrid .task-card'));
+  var searchInput = document.getElementById('taskSearch');
+  var emptyHint = document.getElementById('emptyHint');
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tagOk = (currentTag === 'all') || (card.getAttribute('data-tag') === currentTag);
+      var text = (card.textContent + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+      var qOk = !q || text.indexOf(q) !== -1;
+      var show = tagOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    emptyHint.style.display = shown ? 'none' : 'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞与收藏 */
+  document.addEventListener('click', function(e){
+    var like = e.target.closest('.like-btn');
+    if(like){
+      var pressed = like.getAttribute('aria-pressed') === 'true';
+      var span = like.querySelector('span');
+      var base = parseInt(like.getAttribute('data-count'),10);
+      like.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      span.textContent = pressed ? base : base + 1;
+      showToast(pressed ? '已取消标记，感谢反馈' : '已标记为有用，同行会优先看到');
+      return;
+    }
+    var save = e.target.closest('.save-btn');
+    if(save){
+      var on = save.getAttribute('aria-pressed') === 'true';
+      save.setAttribute('aria-pressed', on ? 'false' : 'true');
+      save.textContent = on ? '☆ 收藏' : '★ 已收藏';
+      showToast(on ? '已从收藏夹移除' : '已加入打卡材料收藏夹');
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var panel = btn.nextElementSibling;
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      panel.classList.toggle('open', !expanded);
+    });
+  });
+
+  /* 表单反馈 */
+  var form = document.getElementById('joinForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('joinEmail').value.trim();
+    var msg = document.getElementById('formMsg');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      msg.textContent = '请填写有效的邮箱地址，例如 name@company.com';
+      return;
+    }
+    msg.textContent = '已收到，本周打卡清单将发送至 ' + email;
+    showToast('领取成功，请查收邮件');
+    form.reset();
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(text){
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 弹窗：任务卡标题点击说明 */
+  var modal = document.getElementById('modal');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalBody = document.getElementById('modalBody');
+  var modalClose = document.getElementById('modalClose');
+  document.querySelectorAll('.task-card h3').forEach(function(h){
+    h.style.cursor = 'pointer';
+    h.title = '点击查看打卡说明';
+    h.addEventListener('click', function(){
+      modalTitle.textContent = h.textContent;
+      modalBody.textContent = '该任务需在工作日完成并提交一份真实材料。提交后系统会在四十八小时内匹配同岗同行进行互评，互评意见将显示在任务详情页。若任务涉及企业内部数据，请在提交前隐去员工姓名与可识别信息。';
+      modal.classList.add('open');
+      modalClose.focus();
+    });
+  });
+  modalClose.addEventListener('click', function(){ modal.classList.remove('open'); });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) modal.classList.remove('open');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('open')) modal.classList.remove('open');
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "三茅打卡网",
+  "alternateName": "三茅HR打卡学习平台",
+  "url": "https://www.sanmaodaka.example/",
+  "description": "三茅打卡网是面向HR与企业管理者的每日打卡学习平台，提供人力资源实务打卡任务、实操案例、工具模板与同行交流。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.sanmaodaka.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "三茅打卡网",
+    "url": "https://www.sanmaodaka.example/",
+    "logo": "https://www.sanmaodaka.example/logo.png",
+    "areaServed": "CN",
+    "foundingDate": "2019-03-01"
+  },
+  "mainEntity": {
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "打卡是否必须每天完成，中断了怎么办？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不强制每日完成，以周为节奏，一周完成三次任务即视为当周有效打卡。中断超过七天仍可保留已完成材料继续学习。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "刚入行的HR适合从哪个能力项开始？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "建议先从需求识别与招聘推进、制度落地与内部沟通开始，这两项任务耗时短、产出清晰。"
+        }
+      }
+    ]
+  }
+}
+</script>
+</body>
+</html>
